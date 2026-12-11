@@ -24,7 +24,7 @@ flowchart LR
 
 ## Data
 
-The ML agent needs a perfume dataset from Kaggle saved as `data/perfumes.csv`; it is not included in this repository. The version used here has 2,191 perfumes with `Name`, `Brand`, `Description`, `Notes` and `Image URL` columns. The loader looks for the notes, name and brand columns by common names, so similar perfume datasets also work.
+The ML agent uses the [Perfume Recommendation Dataset](https://www.kaggle.com/datasets/nandini1999/perfume-recommendation-dataset) from Kaggle (CC0): 2,191 perfumes with `Name`, `Brand`, `Description`, `Notes` and `Image URL` columns. It is not included in this repository: download `final_perfume_data.csv` and save it as `data/perfumes.csv`. The loader looks for the notes, name and brand columns by common names, so similar perfume datasets also work.
 
 ## Run
 
