@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScentMind — Հարցաշար</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-content">
+      <a href="/" class="logo">🌸 ScentMind</a>
+    </div>
+  </nav>
+
+  <main class="quiz-page">
+    <div class="quiz-header">
+      <h2>Ընտրի՛ր քեզ դուր եկող հոտերը</h2>
+      <p>Ընտրիր <strong>առնվազն 3</strong> հոտ — որքան շատ, այնքան ճշգրիտ կլինի արդյունքը</p>
+      <div class="selection-counter">
+        Ընտրված՝ <span id="count">0</span>
+      </div>
+    </div>
+
+    <div class="scent-grid">
+      {% for scent in scents %}
+      <div class="scent-card" 
+           data-name="{{ scent.name }}"
+           onclick="toggleScent(this)">
+        <span class="scent-emoji">{{ scent.emoji }}</span>
+        <span class="scent-name">{{ scent.name }}</span>
+        <span class="check-mark">✓</span>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="quiz-footer">
+      <p id="error-msg" class="error-msg" style="display:none">
+        Խնդրում ենք ընտրել առնվազն 3 հոտ
+      </p>
+      <button class="cta-button" onclick="submitChoices()">
+        Վերլուծել Ընտրությունները →
+      </button>
+    </div>
+
+    <!-- Loading overlay -->
+    <div id="loading-overlay" style="display:none">
+      <div class="loading-box">
+        <div class="spinner"></div>
+        <p>Վերլուծում ենք...</p>
+        <small>Expert Agent → ML Model → AI Բնութագրիչ</small>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const selected = new Set();
+
+    function toggleScent(card) {
+      const name = card.dataset.name;
+      if (selected.has(name)) {
+        selected.delete(name);
+        card.classList.remove("selected");
+      } else {
+        selected.add(name);
+        card.classList.add("selected");
+      }
+      document.getElementById("count").textContent = selected.size;
+    }
+
+    async function submitChoices() {
+      const errorMsg = document.getElementById("error-msg");
+      if (selected.size < 3) {
+        errorMsg.style.display = "block";
+        return;
+      }
+      errorMsg.style.display = "none";
+      document.getElementById("loading-overlay").style.display = "flex";
+
+      try {
+        const response = await fetch("/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ choices: Array.from(selected) })
+        });
+        const data = await response.json();
+        if (data.success) {
+          window.location.href = data.redirect;
+        } else {
+          alert(data.error || "Սխալ տեղի ունեցավ");
+          document.getElementById("loading-overlay").style.display = "none";
+        }
+      } catch (e) {
+        alert("Կապի սխալ");
+        document.getElementById("loading-overlay").style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>

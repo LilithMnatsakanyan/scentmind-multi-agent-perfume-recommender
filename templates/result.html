@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScentMind — Արդյունք</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-content">
+      <a href="/" class="logo">🌸 ScentMind</a>
+    </div>
+  </nav>
+
+  <main class="result-page">
+
+    <!-- Expert Agent Section -->
+    <section class="agent-section expert-section">
+      <div class="agent-badge">🧪 Փորձագիտական Համակարգ</div>
+      <h2>Ձեր Հոտային Պրոֆիլը</h2>
+      <div class="profile-card">
+        <div class="family-badge {{ data.profile.primary_family }}">
+          {{ data.profile.primary_family | upper }}
+        </div>
+        <div class="profile-details">
+          {% for line in data.expert_text.split('\n') %}
+            {% if line.strip() %}
+              <p>{{ line | replace('**', '') }}</p>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <div class="chosen-scents">
+          <small>Ընտրել էիք՝</small>
+          {% for scent in data.chosen %}
+            <span class="tag">{{ scent }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- LLM Summary Section -->
+    <section class="agent-section llm-summary-section">
+      <div class="agent-badge">✨ AI Ամփոփ</div>
+      <div class="summary-text">
+        <p>{{ data.summary }}</p>
+      </div>
+    </section>
+
+    <!-- ML Agent + LLM Agent Section -->
+    <section class="agent-section ml-section">
+      <div class="agent-badge">🤖 ML Մոդել (KNN) + AI Բնութագրիչ</div>
+      <h2>Ձեզ Համար Ընտրված Թոփ {{ data.perfumes | length }} Օծանելիք</h2>
+
+      <div class="perfumes-grid">
+        {% for perfume in data.perfumes %}
+        <div class="perfume-card">
+          <div class="perfume-header">
+            <div>
+              <h3 class="perfume-name">{{ perfume.name }}</h3>
+              {% if perfume.brand %}
+                <span class="perfume-brand">{{ perfume.brand }}</span>
+              {% endif %}
+            </div>
+            <div class="similarity-badge">
+              {{ perfume.similarity_pct }}%
+              <small>հարաբ.</small>
+            </div>
+          </div>
+
+          <p class="perfume-description">{{ perfume.description }}</p>
+
+          <div class="notes-list">
+            {% for note in perfume.notes[:6] %}
+              <span class="note-tag">{{ note }}</span>
+            {% endfor %}
+          </div>
+
+          {% if perfume.gender %}
+            <div class="perfume-meta">
+              <span>👤 {{ perfume.gender }}</span>
+            </div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <div class="restart-section">
+      <a href="/quiz" class="cta-button secondary">Կրկին Փորձել →</a>
+    </div>
+
+  </main>
+</body>
+</html>

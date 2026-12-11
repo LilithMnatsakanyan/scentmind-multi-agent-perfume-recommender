@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScentMind — Օծանելիքի Ուղեցույց</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-content">
+      <span class="logo">🌸 ScentMind</span>
+    </div>
+  </nav>
+
+  <main class="hero">
+    <div class="hero-content">
+      <h1>Գտի՛ր քո կատարյալ օծանելիքը</h1>
+      <p class="subtitle">
+        Մեր AI համակարգը կվերլուծի Ձեր հոտային նախընտրությունները
+        և կգտնի իդեալական օծանելիքները հատուկ Ձեզ համար
+      </p>
+
+      <div class="how-it-works">
+        <div class="step">
+          <span class="step-icon">🧪</span>
+          <h3>Փորձագիտական վերլուծություն</h3>
+          <p>Ընտրիր քեզ դուր եկող բույրերը հարցաշարում</p>
+        </div>
+        <div class="step">
+          <span class="step-icon">🤖</span>
+          <h3>ML Մոդել</h3>
+          <p>KNN ալգորիթմը կգտնի ամենամոտ օծանելիքները այդ բույրերին</p>
+        </div>
+        <div class="step">
+          <span class="step-icon">✨</span>
+          <h3>AI Բնութագրիչ</h3>
+          <p>Եվ ես կտամ նկարագրություն՝ քո ընտրության հիմման վրա</p>
+        </div>
+      </div>
+
+      <a href="/quiz" class="cta-button">Սկսել Թեստը →</a>
+    </div>
+  </main>
+</body>
+</html>
